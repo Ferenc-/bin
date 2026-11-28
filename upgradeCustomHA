@@ -5,8 +5,10 @@ PREFIX="${HOME}/github.com"
 for i in "${PREFIX}"/ha-parcel-integrations/* "${PREFIX}"/mampfes/*; do
   printf "%s: " "$(basename ${i})"
   pushd "${i}" >/dev/null || exit
-  git fetch --all && git remote prune origin
-  git tag --list --sort=-version:refname | awk '/^v?[0-9]+\.[0-9]+\.[0-9]+$/{ print; exit }'
+  git fetch --all --prune --prune-tags --tags
+  LATEST_TAG="$(git tag --list --sort=-version:refname | awk '/^v?[0-9]+\.[0-9]+\.[0-9]+$/{ print; exit }')"
+  echo "Latest tag: ${LATEST_TAG}"
+  git checkout "${LATEST_TAG}"
+  scp -qr "${i}/custom_components/"* Malna:/tmp/
   popd >/dev/null || exit
-  scp -qr "${i}" Malna:/tmp/
 done
