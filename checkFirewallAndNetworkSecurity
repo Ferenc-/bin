@@ -12,7 +12,7 @@ firewall() {
 }
 
 vpn() {
-  VPN_CONNECTION_NAME=$(jc nmcli connection show --active | jq --raw-output '.[] | select(.type == "tun" or .type == "vpn") | .name')
+  VPN_CONNECTION_NAME=$(jc nmcli connection show --active | jq --raw-output '.[] | select(.type == "tun" or .type == "vpn" or .type == "wireguard") | .name')
   echo -e " 🔐\033[38;2;00;100;00m VPN Connections\033[0m"
   if [[ -z "${VPN_CONNECTION_NAME}" ]]; then
     echo -e "     \033[31mNone\033[0m"
