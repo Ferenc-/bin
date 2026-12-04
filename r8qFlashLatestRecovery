@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+if [[ ! -f recovery.img ]]; then
+  echo "ERROR Ensure 'recovery.img' is in the current directory"
+  exit 1
+fi
+
+if ! samloader detect; then
+  echo "ERROR Ensure that r8q is connected in DOWNLOAD mode!"
+  exit 1
+fi
+
+# Use https://github.com/topjohnwu/samloader-rs/releases/tag/3.0.0
+samloader flash --partition RECOVERY recovery.img --no-reboot
+echo "Now press: Volume Down + Power buttons for 8~10 seconds until the screen turns black"
+sleep 5
+echo "Immediately after Volume Up + Power to ensure booting straight to recovery!"
