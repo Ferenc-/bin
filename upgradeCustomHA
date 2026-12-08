@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 PREFIX="${HOME}/github.com"
 
 for i in "${PREFIX}"/ha-parcel-integrations/* "${PREFIX}"/mampfes/*; do
   printf "%s: " "$(basename ${i})"
   pushd "${i}" >/dev/null || exit
-  git fetch --all --prune --prune-tags --tags
+  git fetch --all --prune --prune-tags --tags >/dev/null 2>&1
   LATEST_TAG="$(git tag --list --sort=-version:refname | awk '/^v?[0-9]+\.[0-9]+\.[0-9]+$/{ print; exit }')"
   echo "Latest tag: ${LATEST_TAG}"
   git checkout "${LATEST_TAG}"
   scp -qr "${i}/custom_components/"* Malna:/tmp/
   popd >/dev/null || exit
 done
+
+ssh -t Malna 'sudo cp -r /tmp/{dhl,dpd,gls,hermes,dwd_pollenflug,amazon_orders,waste_collection_schedule} ${HOME}/containerized_services/homeassisstant/homeassisstant/custom_components/'
