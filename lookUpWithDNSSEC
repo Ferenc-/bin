@@ -3,7 +3,12 @@
 cloudflare='1.1.1.1'
 google='8.8.8.8'
 quad9='9.9.9.9'
+desec='ns1.desec.io'
+
+resolver=${2:-quad9}
+
+echo -e "Resolving with '${resolver}'\n"
 
 for record in A AAAA; do
-  dig "${1}" "${record}" +dnssec @"${quad9}"
+  dig "${1}" "${record}" +dnssec @"${!resolver}"
 done
