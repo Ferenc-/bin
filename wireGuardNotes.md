@@ -36,3 +36,8 @@ Apply:
 ```bash
 /etc/init.d/firewall restart
 ```
+
+## PQC & Wireguard V2 plans
+
+Message from [Jason A. Donenfeld](
+https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html)
