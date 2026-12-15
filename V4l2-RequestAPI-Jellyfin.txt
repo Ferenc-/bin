@@ -1,0 +1,2 @@
+https://features.jellyfin.org/posts/3284/add-support-for-the-v4l2-request-api-hardware-acceleration
+https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/20847#issuecomment-123034
