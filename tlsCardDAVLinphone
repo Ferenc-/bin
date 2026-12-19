@@ -1,0 +1,19 @@
+https://github.com/BelledonneCommunications/linphone-android/issues/2508
+
+
+https://github.com/BelledonneCommunications/linphone-desktop/issues/906#issuecomment-3411591637
+https://nextcloud/remote.php/dav/addressbooks/users/ferenc/contacts/
+
+ cp ~/.var/app/org.linphone.linphone/config/linphone/linphonerc ~/.config/linphone/linphonerc
+ ~/gitlab.l/BC/public/linphone-desktop-2/external/linphone-sdk/liblinphone/src
+
+n +404 ~/gitlab.linphone.org/BC/public/linphone-desktop-2/external/linphone-sdk/liblinphone/src/vcard/carddav-context.cpp
+
+
+````
+[auth_info_1]
+username=ferenc
+passwd=
+realm=Nextcloud
+https://nextcloud/remote.php/dav/addressbooks/users/ferenc/contacts/
+````
