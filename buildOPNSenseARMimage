@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+
+# The U-BOOT for R4S is installed from package with
+# `pkg install u-boot-nanopi-r4s`
+# https://github.com/matheusber/opnsense/blob/a3e7903e53983e48e13509e53b6ac4c65ffd653c/arm64-opnsense-build/1.1-fetch_update.sh#L51
+
+./auxiliary-scripts/opnsense_clean_build.sh
+./auxiliary-scripts/opnsense_clean_src.sh
+./1.1-fetch_update.sh
+./auxiliary-scripts/copy_fingerprint_files.sh
+./1.2-fingerprint.sh
+./1.3-git_local_files.sh
+./1.4-edit_conf_files.sh
+./2-base.sh
+./3-kernel.sh
+./4-ports.sh
+./5-plugins.sh
+./6-core.sh
+./7-packages.sh
+./9-arm.sh R4S
+./9-arm.sh R5S_EDK2
+./9-arm.sh OP5P_MBR
