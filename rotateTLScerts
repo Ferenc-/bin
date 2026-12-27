@@ -1,0 +1,37 @@
+### Nextcloud
+cd ~/containerized_services/nextcloud/config/keys
+cp /tmp/*.crt cert.crt
+cp /tmp/*.key cert.key
+sudo docker compose exec -it nextcloud nginx -s reload
+
+### WRT
+/etc# mv uhttpd.crt uhttpd.crt.backup
+/etc# mv /tmp/openwrt-fritz-box-7520.interplanetary.dedyn.io.crt uhttpd.crt
+/etc# mv uhttpd.key uhttpd.key.backup
+/etc# mv /tmp/openwrt-fritz-box-7520.interplanetary.dedyn.io.key uhttpd.key
+/etc# /etc/init.d/uhttpd restart
+
+### KVM
+/etc/kvm# mv /tmp/nanokvm-pro-1.interplanetary.dedyn.io.crt server.crt
+/etc/kvm# mv /tmp/nanokvm-pro-1.interplanetary.dedyn.io.key server.key
+/etc/kvmd/nginx/ssl# cp /etc/kvm/server.crt server.crt
+/etc/kvmd/nginx/ssl# cp /etc/kvm/server.key server.key
+
+
+
+### Chromium:
+# chrome://certificate-manager/localcerts/usercerts
+### Firefox
+# about:preferences#connectionSecurity > Manage certificates > Authorities > Import...
+
+### Android
+# Settings > Security & privacy > More security & privacy > Encryption & credentials.
+# Tap Install a certificate and then CA certificate.
+# Android warns that the owner of the certificate could read private data. Confirm with Install anyway.
+# Select the certificate file. Android confirms with the message "CA certificate installed".
+
+# DDG on Android has a missing feature:
+# https://github.com/duckduckgo/Android/issues/5497
+
+# Troubleshooting
+# https://www.ssldragon.com/how-to/fix-ssl-errors/no-cypher-overlap/
