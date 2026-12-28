@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+# Ensure that the github IPv6 proxy has been set up
+# https://danwin1210.de/github-ipv6-proxy.php
+#
+# 2a01:4f8:c010:d56::2 github.com
+# 2a01:4f8:c010:d56::3 api.github.com
+# 2a01:4f8:c010:d56::4 codeload.github.com
+# 2a01:4f8:c010:d56::6 ghcr.io
+# 2a01:4f8:c010:d56::7 pkg.github.com npm.pkg.github.com maven.pkg.github.com nuget.pkg.github.com rubygems.pkg.github.com
+# 2a01:4f8:c010:d56::8 uploads.github.com
+# 2606:50c0:8000::133 objects.githubusercontent.com www.objects.githubusercontent.com release-assets.githubusercontent.com gist.githubusercontent.com repository-images.githubusercontent.com camo.githubusercontent.com private-user-images.githubusercontent.com avatars0.githubusercontent.com avatars1.githubusercontent.com avatars2.githubusercontent.com avatars3.githubusercontent.com cloud.githubusercontent.com desktop.githubusercontent.com support.github.com
+# 2606:50c0:8000::154 support-assets.githubassets.com opengraph.githubassets.com github-registry-files.githubusercontent.com github-cloud.githubusercontent.com
+#
+curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION='v1.36.1+k3s1' sh -s - server \
+  --cluster-init \
+  --etcd-expose-metrics=true \
+  --cluster-cidr=fd42::/56 \
+  --service-cidr=fd43::/112 \
+  --cluster-dns=fd43::10 \
+  --node-ip=2600:1f14:1d62:5b7c:602b:803e:c326:1fc2 \
+  --flannel-ipv6-masq=true
+
+# Check the treafik prometheus metrics from busybox:
+#
+# wget 'http://[fd42::15f]:9100/metrics'
